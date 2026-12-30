@@ -9,21 +9,22 @@ Azure,,Not applicable (downstream analysis),MGI / Complete Genomics,Phylogenetic
 Galaxy,,,Not applicable (downstream analysis),Metadata / epidemiological tables,Variant calling,,Measles virus
 Web browser (no install),,,,Typing or analysis results (tabular),Within-host (intra-host) variant calling,,Mumps virus
 ,,,,,Lineage / clade assignment,,Rubella virus
-,,,,,Variant / lineage abundance (mixed samples),,Bacterial genomes
-,,,,,AMR genotype,,Acinetobacter baumannii
-,,,,,Virulence genes,,Escherichia spp.
-,,,,,Stress response genes,,Haemophilus influenzae
-,,,,,Plasmid / mobile genetic element detection,,Klebsiella spp.
-,,,,,Drug-resistance prediction,,Legionella pneumophila
-,,,,,Phylogeny / SNP distance,,Listeria monocytogenes
-,,,,,Bayesian phylogenetics / phylodynamics,,Mycobacterium tuberculosis
-,,,,,Genomic cluster detection / monitoring,,Neisseria spp.
-,,,,,Transmission inference,,Pseudomonas aeruginosa
-,,,,,Phylogeny-trait association,,Salmonella spp.
-,,,,,Sequence subsampling / sampling design,,Shigella spp.
-,,,,,Data integration / linkage,,Staphylococcus aureus
-,,,,,Metagenomic classification,,Streptococcus pneumoniae
-"All lists are multi-select except Internet required at runtime (W07), which is single-select. Organism / taxon (C02) is pulled automatically from the Organisms tab; edit it there.",,,,,,,Streptococcus pyogenes
+,,,,,Variant / lineage abundance (mixed samples),,Viral genomes
+,,,,,AMR genotype,,Bacterial genomes
+,,,,,Virulence genes,,Acinetobacter baumannii
+,,,,,Stress response genes,,Escherichia spp.
+,,,,,Plasmid / mobile genetic element detection,,Haemophilus influenzae
+,,,,,Drug-resistance prediction,,Klebsiella spp.
+,,,,,Phylogeny / SNP distance,,Legionella pneumophila
+,,,,,Bayesian phylogenetics / phylodynamics,,Listeria monocytogenes
+,,,,,Genomic cluster detection / monitoring,,Mycobacterium tuberculosis
+,,,,,Transmission inference,,Neisseria spp.
+,,,,,Phylogeny-trait association,,Pseudomonas aeruginosa
+,,,,,Sequence subsampling / sampling design,,Salmonella spp.
+,,,,,Data integration / linkage,,Shigella spp.
+,,,,,Metagenomic classification,,Staphylococcus aureus
+"All lists are multi-select except Internet required at runtime (W07), which is single-select. Organism / taxon (C02) is pulled automatically from the Organisms tab; edit it there.",,,,,,,Streptococcus pneumoniae
+,,,,,,,Streptococcus pyogenes
 ,,,,,,,Vibrio spp.
 ,,,,,,,Organism-agnostic
 ,,,,,,,Organism-agnostic (user-supplied reference)

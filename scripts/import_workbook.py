@@ -35,6 +35,8 @@ TABS = {
 def clean(v):
     if v is None:
         return ""
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)  # taxonomy IDs: 2560602, not 2560602.0
     return str(v).strip()
 
 
@@ -49,6 +51,9 @@ def main(path):
         header = rows[0]
         width = max(i + 1 for i, h in enumerate(header) if h) if any(header) else 0
         rows = [r[:width] for r in rows if any(r[:width])]
+        if tab == "Catalog":  # C09 Main tools is internal reference only; keep it out of the public repo
+            keep = [i for i, h in enumerate(rows[0]) if not h.startswith("C09")]
+            rows = [[r[i] for i in keep] for r in rows]
         with open(DATA / out, "w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerows(rows)
         print(f"Wrote data/{out}: {len(rows) - 1} rows")

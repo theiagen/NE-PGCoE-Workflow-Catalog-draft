@@ -19,7 +19,7 @@
   --surface: #FFFFFF;
   --line: #DCE3E9;
   --muted: #5B6B78;
-  --amber: #A65F00;     /* limitations, draft */
+  --amber: #A65F00;     /* limitations */
   --amber-bg: #FFF4E0;
   --fungus: #7A4FA8;
   --chip-bg: #EAF2FA;
@@ -51,8 +51,6 @@ button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-.draftbar { background: var(--amber-bg); color: var(--amber); font-size: 14px; font-weight: 600; text-align: center; padding: 8px 16px; }
-
 /* Header band */
 header.band {
   background: #253B4D;
@@ -83,8 +81,20 @@ header p.lead { font-size: 18px; color: #D5E2EC; margin: 12px 0 0; max-width: 60
 .search input { border: 0; background: transparent; width: 100%; font-size: 16px; outline: none; }
 .search:focus-within { border-color: var(--blue); }
 
-.needs h2 { font-size: 15px; font-family: var(--font-body); font-weight: 700; margin-bottom: 10px; }
-.needs h2 span { font-weight: 400; color: var(--muted); }
+.finder-head h2 { font-size: 22px; }
+.finder-head p { margin: 6px 0 0; color: var(--muted); }
+.ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.way { border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--surface); transition: border-color .15s; }
+.way.inline { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 28px; align-items: center; }
+.way.inline .way-head { margin: 0; }
+.way.in-use { border-color: var(--blue); }
+.way-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.way-head svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--chip-bg); color: var(--blue); }
+.way-head h3 { font-size: 17px; }
+.way-head p { margin: 2px 0 0; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.andor { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.andor::before, .andor::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.sentence [hidden] { display: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 14px; cursor: pointer; transition: background .15s, border-color .15s; }
 .chip:hover { border-color: var(--blue); }
@@ -128,9 +138,8 @@ details.more summary { cursor: pointer; font-weight: 600; font-size: 14px; color
 .card-foot { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); font-size: 13px; }
 .card-foot .go { margin-left: auto; color: var(--blue); font-weight: 700; }
 .badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
-.badge.draft { background: var(--amber-bg); color: var(--amber); }
 .badge.ev-ok { background: rgba(29,167,74,.12); color: var(--green); }
-.badge.ev-pending { background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
+
 
 .empty { background: var(--surface); border: 1.5px dashed var(--line); border-radius: 14px; padding: 32px; text-align: center; }
 .empty h3 { font-size: 20px; margin-bottom: 8px; }
@@ -183,8 +192,12 @@ footer .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20p
 footer .cta strong { font-family: var(--font-display); font-size: 18px; }
 footer .cta a { margin-left: auto; background: var(--green); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
 
+@media (max-width: 860px) {
+  .way.inline { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 640px) {
   .finder { padding: 18px; }
+  .way { padding: 16px; }
   .io { grid-template-columns: 1fr; }
   .io .arrow { transform: rotate(90deg); justify-self: center; }
   .sl { grid-template-columns: 1fr; }
@@ -221,8 +234,6 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
 </style>
 </head>
 <body>
-<div class="draftbar" role="note" id="draftbar">Working draft</div>
-
 <header class="band">
   <div class="wrap">
     <div class="eyebrow">Northeast Pathogen Genomics Center of Excellence</div>
@@ -233,24 +244,52 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
 
 <main class="wrap">
   <section class="finder" aria-label="Find a workflow">
+    <div class="finder-head">
+      <h2>Three ways to find a workflow</h2>
+      <p>Use just one, or combine them to narrow your results. Nothing here is required.</p>
+    </div>
+
+    <div class="ways">
+    <div class="way" id="way-data">
+      <div class="way-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+        <div><h3>Describe your data</h3><p>Change any of the blue choices.</p></div>
+      </div>
     <div class="sentence">
       I have
+      <label for="f-data">Data type</label><select id="f-data" class="pill-select"></select>
+      for
       <label for="f-pathogen">Pathogen</label><select id="f-pathogen" class="pill-select"></select>
-      with data from
-      <label for="f-platform">Sequencing platform</label><select id="f-platform" class="pill-select"></select>
+      <span id="platform-part">with data from
+      <label for="f-platform">Sequencing platform</label><select id="f-platform" class="pill-select"></select></span>
       and want to run it
       <label for="f-exec">Where to run</label><select id="f-exec" class="pill-select"></select>.
     </div>
+    </div>
 
+    <div class="andor">and / or</div>
+
+    <div class="way inline" id="way-search">
+      <div class="way-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        <div><h3>Search by name or keyword</h3><p>For example, TheiaProk or Salmonella.</p></div>
+      </div>
     <div class="search">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <label for="f-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search</label>
-      <input id="f-q" type="search" placeholder="Search by workflow name, tool or keyword (e.g., AMRFinderPlus, Pangolin)" autocomplete="off">
+      <input id="f-q" type="search" placeholder="Workflow, organism or keyword" autocomplete="off">
+    </div>
     </div>
 
-    <div class="needs">
-      <h2>What do you need it to do? <span>Pick any; workflows must do all of them.</span></h2>
+    <div class="andor">and / or</div>
+
+    <div class="way" id="way-does">
+      <div class="way-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M13 7h7M13 17h7"/></svg>
+        <div><h3>Choose what you need it to do</h3><p>Pick more than one to see workflows that do all of them.</p></div>
+      </div>
       <div class="chips" id="f-analyses"></div>
+    </div>
     </div>
 
     <details class="more">
@@ -258,7 +297,7 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
       <div class="more-grid">
         <div class="field"><label for="f-sample">Sample type</label><select id="f-sample"></select></div>
         <div class="field"><label for="f-library">Library strategy</label><select id="f-library"></select></div>
-        <div class="field"><label for="f-input">Input data type</label><select id="f-input"></select></div>
+        <div class="field"><label for="f-input">Specific input type</label><select id="f-input"></select></div>
         <div class="field"><label for="f-dev">Developer</label><select id="f-dev"></select></div>
         <div class="field"><label>Network</label><label class="check"><input type="checkbox" id="f-offline"> Core analysis runs offline</label></div>
       </div>
@@ -315,11 +354,15 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const uniq = (a) => [...new Set(a)];
   const inOrder = (vals, list) => (list && list.length ? list.filter((v) => vals.includes(v)).concat(vals.filter((v) => !list.includes(v))) : vals);
-  const platformLabel = (p) => (p === NA ? "assembled genomes (FASTA)" : p);
+  // Data type choices in the sentence, grouped from the sheet's Input data type (C06) values
+  const DATA_TYPES = {
+    reads:    { label: "sequencing reads", inputs: ["Paired-end short read", "Single-end short read", "Long read", "Hybrid (short + long)"] },
+    assembly: { label: "assembled genomes", inputs: ["Assembly / consensus FASTA", "Multi-sequence set or alignment (FASTA)"] },
+  };
   const offlineOk = (w) => /^no/i.test(w.internet);
   const netLabel = (w) => /^no \(/i.test(w.internet) ? "Runs offline; some optional features need internet" : /^no/i.test(w.internet) ? "Runs fully offline" : "Needs internet while running";
 
-  const state = { pathogen: "", platform: "", exec: "", q: "", analyses: new Set(), sample: "", library: "", input: "", dev: "", offline: false };
+  const state = { data: "", pathogen: "", platform: "", exec: "", q: "", analyses: new Set(), sample: "", library: "", input: "", dev: "", offline: false };
 
   // ----- Controls, built from the data -----
   function fillSelect(sel, anyLabel, options) {
@@ -334,11 +377,23 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
     items: [{ value: "group:" + g, label: g === "Bacteria" ? "any bacterium" : `any ${g.toLowerCase()}` }]
       .concat(uniq(ROWS.filter((r) => r.group === g && !r.general).map((r) => r.organism)).sort().map((o) => ({ value: "p:" + o, label: o }))),
   })).concat(groups.includes("Any") ? [{ group: "Other", items: [{ value: "other", label: "a mixed or metagenomic sample" }] }] : []));
-  fillSelect($("f-platform"), "any platform", inOrder(uniq(ROWS.flatMap((r) => r.platforms)), V["Sequencing platform"]).map((p) => ({ value: p, label: platformLabel(p) })));
+  fillSelect($("f-data"), "reads or assemblies", Object.entries(DATA_TYPES).filter(([, d]) => ROWS.some((r) => r.inputs.some((i) => d.inputs.includes(i)))).map(([k, d]) => ({ value: k, label: d.label })));
+  fillSelect($("f-platform"), "any platform", inOrder(uniq(ROWS.flatMap((r) => r.platforms)), V["Sequencing platform"]).filter((p) => p !== NA).map((p) => ({ value: p, label: p })));
   fillSelect($("f-exec"), "anywhere", Object.entries(WHERE).filter(([, v]) => W.some((w) => w.execution.some((e) => v.envs.includes(e)))).map(([k, v]) => ({ value: k, label: v.label })));
   fillSelect($("f-sample"), "Any sample type", inOrder(uniq(ROWS.flatMap((r) => r.sample_types)), V["Sample type"]).map((v) => ({ value: v, label: v })));
   fillSelect($("f-library"), "Any library strategy", inOrder(uniq(ROWS.flatMap((r) => r.library)), V["Library strategy"]).map((v) => ({ value: v, label: v })));
-  fillSelect($("f-input"), "Any input data type", inOrder(uniq(ROWS.flatMap((r) => r.inputs)), V["Input data type"]).map((v) => ({ value: v, label: v })));
+  const ALL_INPUTS = inOrder(uniq(ROWS.flatMap((r) => r.inputs)), V["Input data type"]);
+  // Keep the other controls consistent with the chosen data type: platform does not apply to
+  // assembled genomes, and "Specific input type" lists only the types that fit.
+  function applyDataType() {
+    const asm = state.data === "assembly";
+    if (asm) state.platform = "";
+    $("platform-part").hidden = asm;
+    const opts = state.data ? ALL_INPUTS.filter((i) => DATA_TYPES[state.data].inputs.includes(i)) : ALL_INPUTS;
+    if (state.input && !opts.includes(state.input)) state.input = "";
+    fillSelect($("f-input"), "Any input type", opts.map((v) => ({ value: v, label: v })));
+  }
+  applyDataType();
   fillSelect($("f-dev"), "Any developer", uniq(W.map((w) => w.developer)).sort().map((v) => ({ value: v, label: v })));
   $("f-analyses").innerHTML = inOrder(uniq(ROWS.flatMap((r) => r.outputs)), V["Analysis outputs"])
     .map((a) => `<button type="button" class="chip" aria-pressed="false" data-a="${esc(a)}">${esc(a)}</button>`).join("");
@@ -364,6 +419,7 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
   }
   function rowMatch(r) {
     if (!orgMatch(r)) return false;
+    if (state.data && !r.inputs.some((i) => DATA_TYPES[state.data].inputs.includes(i))) return false;
     if (state.platform && !r.platforms.includes(state.platform)) return false;
     if (state.sample && !r.sample_types.includes(state.sample)) return false;
     if (state.library && !r.library.includes(state.library)) return false;
@@ -376,18 +432,19 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
     if (state.dev && w.developer !== state.dev) return false;
     if (state.offline && !offlineOk(w)) return false;
     if (state.q) {
-      const hay = [w.name, w.developer, ...w.capabilities.flatMap((c) => [c.organism, c.tools, ...c.outputs, ...c.platforms])].join(" ").toLowerCase();
+      const hay = [w.name, w.developer, ...w.capabilities.flatMap((c) => [c.organism, ...c.outputs, ...c.platforms])].join(" ").toLowerCase();
       if (!state.q.toLowerCase().split(/\s+/).every((t) => hay.includes(t))) return false;
     }
     return true;
   }
   const hits = (w) => w.capabilities.filter(rowMatch);
-  const rowFiltered = () => state.pathogen || state.platform || state.sample || state.library || state.input || state.analyses.size;
+  const rowFiltered = () => state.data || state.pathogen || state.platform || state.sample || state.library || state.input || state.analyses.size;
 
   // ----- Active filters -----
   function activeFilters() {
     const out = [];
     const label = (id) => $(id).options[$(id).selectedIndex].text;
+    if (state.data) out.push({ key: "data", text: label("f-data") });
     if (state.pathogen) out.push({ key: "pathogen", text: label("f-pathogen") });
     if (state.platform) out.push({ key: "platform", text: label("f-platform") });
     if (state.exec) out.push({ key: "exec", text: "Runs " + label("f-exec") });
@@ -400,8 +457,9 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
     if (state.q) out.push({ key: "q", text: `“${state.q}”` });
     return out;
   }
-  const SELECTS = { pathogen: "f-pathogen", platform: "f-platform", exec: "f-exec", sample: "f-sample", library: "f-library", input: "f-input", dev: "f-dev" };
+  const SELECTS = { data: "f-data", pathogen: "f-pathogen", platform: "f-platform", exec: "f-exec", sample: "f-sample", library: "f-library", input: "f-input", dev: "f-dev" };
   function syncControls() {
+    applyDataType();
     for (const [k, id] of Object.entries(SELECTS)) { $(id).value = state[k]; $(id).classList.toggle("is-set", !!state[k]); fit($(id)); }
     $("f-q").value = state.q;
     $("f-offline").checked = state.offline;
@@ -416,7 +474,7 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
 
   // ----- Cards -----
   function stripe(w) { return `<div class="stripe">${uniq(w.capabilities.map((c) => c.group)).map((g) => `<span style="background:${GROUP_COLOR[g] || GROUP_COLOR.Other}"></span>`).join("")}</div>`; }
-  const dataLine = (w) => uniq(w.capabilities.flatMap((c) => c.platforms.map(platformLabel))).join(", ") + " · " + uniq(w.capabilities.flatMap((c) => c.inputs)).join(", ");
+  const dataLine = (w) => [uniq(w.capabilities.flatMap((c) => c.platforms)).filter((p) => p !== NA), uniq(w.capabilities.flatMap((c) => c.inputs))].filter((a) => a.length).map((a) => a.join(", ")).join(" · ");
   const netShort = (w) => /^no \(/i.test(w.internet) ? "Mostly offline" : /^no/i.test(w.internet) ? "Fully offline" : "Needs internet";
   const netBadge = (w) => `<span class="badge ${offlineOk(w) ? "ok" : "net"}" title="${esc(netLabel(w))}">${esc(netShort(w))}</span>`;
 
@@ -438,11 +496,14 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
         </dl>
         <div class="tags">${shown.map((t) => `<span class="tag ${filtered && hitOrgs.has(t) ? "hit" : ""}">${esc(t)}</span>`).join("")}${extra > 0 ? `<span class="tag more">+${extra} more</span>` : ""}</div>
       </div>
-      <div class="card-foot">${netBadge(w)}${w.pending ? `<span class="badge draft">${w.pending} to verify</span>` : ""}<span class="go">Details →</span></div>
+      <div class="card-foot">${netBadge(w)}<span class="go">Details →</span></div>
     </button>`;
   }
 
   function render() {
+    $("way-data").classList.toggle("in-use", !!(state.data || state.pathogen || state.platform || state.exec));
+    $("way-search").classList.toggle("in-use", !!state.q);
+    $("way-does").classList.toggle("in-use", state.analyses.size > 0);
     const list = W.filter((w) => wfMatch(w) && hits(w).length);
     const act = activeFilters();
     $("count").textContent = `${list.length} workflow${list.length === 1 ? "" : "s"}${act.length ? " match" : ""}`;
@@ -459,7 +520,7 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
   // ----- Detail panel -----
   function fmtText(text) {
     let s = esc(text || "");
-    s = s.replace(/\s*\[verify\]/gi, "").replace(/\[to be completed\]\.?/gi, "").trim();
+    s = s.trim();
     s = s.replace(/\[(R\d+)\]/g, (m, r) => (REFS[r] ? `<sup><a href="#ref-${r}" title="${esc(REFS[r].source)}">${r}</a></sup>` : m));
     return s;
   }
@@ -475,15 +536,13 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
       const isHit = filtered && h.has(c.id);
       const open = (isHit && nHit <= 3) || (!filtered && i === 0);
       const lim = fmtText(c.limitations);
-      const tools = fmtText(c.tools);
       return `<details class="cap ${isHit ? "hit" : ""}" ${open ? "open" : ""}>
         <summary><span class="grp" style="background:${GROUP_COLOR[c.group] || GROUP_COLOR.Other}"></span><strong>${esc(c.organism)}</strong>
-          ${isHit ? `<span class="badge net">Matches your filters</span>` : ""}${c.pending ? `<span class="badge draft">Being verified</span>` : ""}</summary>
+          ${isHit ? `<span class="badge net">Matches your filters</span>` : ""}</summary>
         <div class="cap-body">
           <div class="row"><b>What it produces</b><div class="tags">${c.outputs.map((o) => `<span class="tag ${state.analyses.has(o) ? "hit" : ""}">${esc(o)}</span>`).join("")}</div></div>
           <div class="row"><b>Sample types</b>${esc(c.sample_types.join(", "))}</div>
           <div class="row"><b>Library strategies</b>${esc(c.library.join(", "))}</div>
-          ${tools ? `<div class="row"><b>Main tools</b>${tools}</div>` : ""}
           <div class="row"><b>Known limitations</b><div class="lim ${lim ? "" : "none"}">${lim || "Not yet documented."}</div></div>
         </div></details>`;
     }).join("");
@@ -498,10 +557,9 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
       </div>
       ${stripe(w)}
       <div class="panel-body">
-        ${w.pending ? `<div class="badge draft" style="justify-self:start;font-size:13px;padding:5px 12px">Draft entry: ${w.pending} detail${w.pending === 1 ? " is" : "s are"} still being verified</div>` : ""}
         <section class="sec"><h3>At a glance</h3>
           <div class="quick">
-            <div><b>Sequencing data</b>${esc(dataLine(w))}</div>
+            <div><b>Input data</b>${esc(dataLine(w))}</div>
             <div><b>Runs on</b>${esc(w.execution.join(", "))}</div>
             <div><b>Internet while running</b>${esc(netLabel(w))}</div>
             <div><b>Sample types</b>${esc(uniq(w.capabilities.flatMap((c) => c.sample_types)).join(", "))}</div>
@@ -513,7 +571,7 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
           <div class="tags">${allOutputs.map((a) => `<span class="tag ${state.analyses.has(a) ? "hit" : ""}">${esc(a)}</span>`).join("")}</div>
         </section>
         <section class="sec"><h3>By organism</h3>
-          <p style="margin:-4px 0 10px;font-size:14px;color:var(--muted)">${filtered ? "Rows that match your filters are listed first. " : ""}Open a row for outputs, tools and known limitations.</p>
+          <p style="margin:-4px 0 10px;font-size:14px;color:var(--muted)">${filtered ? "Rows that match your filters are listed first. " : ""}Open a row for outputs and known limitations.</p>
           <div class="caps">${capHtml}</div>
         </section>
         <section class="sec"><h3>Links</h3>
@@ -549,7 +607,7 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
 
   // ----- Events -----
   for (const [key, id] of Object.entries(SELECTS)) {
-    $(id).addEventListener("change", (e) => { state[key] = e.target.value; e.target.classList.toggle("is-set", !!state[key]); fit(e.target); render(); });
+    $(id).addEventListener("change", (e) => { state[key] = e.target.value; syncControls(); render(); });
   }
   $("f-offline").addEventListener("change", (e) => { state.offline = e.target.checked; render(); });
   $("f-q").addEventListener("input", (e) => { state.q = e.target.value.trim(); render(); });
@@ -561,7 +619,7 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
   document.addEventListener("click", (e) => {
     const k = e.target.closest("[data-k]");
     if (k) {
-      if (k.dataset.k === "__all") { Object.assign(state, { pathogen: "", platform: "", exec: "", q: "", sample: "", library: "", input: "", dev: "", offline: false }); state.analyses.clear(); syncControls(); render(); }
+      if (k.dataset.k === "__all") { Object.assign(state, { data: "", pathogen: "", platform: "", exec: "", q: "", sample: "", library: "", input: "", dev: "", offline: false }); state.analyses.clear(); syncControls(); render(); }
       else removeFilter(k.dataset.k);
       return;
     }
@@ -574,7 +632,6 @@ sup a { text-decoration: none; font-weight: 700; font-size: 11px; }
   $("submit-link").addEventListener("click", (e) => { e.preventDefault(); $("submit-link").textContent = "Survey link coming in Q1 2027"; });
 
   const src = DATA.source || {};
-  $("draftbar").textContent = `Working draft · Data from catalog sheet ${src.version || ""} · Some details are still being verified`;
   $("built").textContent = `${W.length} workflows · ${ROWS.length} organism options · built ${DATA.generated}${src.version ? ` from catalog sheet ${src.version}` : ""}`;
   render(); route();
 })();
