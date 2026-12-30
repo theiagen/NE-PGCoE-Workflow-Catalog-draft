@@ -1,8 +1,8 @@
 window.CATALOG = {
- "generated": "2026-11-23",
+ "generated": "2026-12-30",
  "source": {
-  "workbook": "PGCoE_Pipeline_Inventory_Metadata_Schema_draftv0.8.xlsx",
-  "version": "v0.8 (draft)"
+  "workbook": "PGCoE Workflow Catalog sheet",
+  "version": "2026-12-30"
  },
  "vocab": {
   "Execution environment": [
@@ -124,7 +124,7 @@ window.CATALOG = {
    "location": "https://pha4ge.org"
   },
   "R8": {
-   "source": "TheiaCoV Workflow Series documentation, PHB v4.3.x",
+   "source": "TheiaCoV Workflow Series documentation, PHB v4.3.1",
    "type": "Primary (workflow source)",
    "url": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/",
    "location": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/"
@@ -136,13 +136,13 @@ window.CATALOG = {
    "location": "https://theiagen.github.io/public_health_bioinformatics/latest/getting_started/commandline/"
   },
   "R10": {
-   "source": "TheiaProk Workflow Series documentation, PHB v4.3.x",
+   "source": "TheiaProk Workflow Series documentation, PHB v4.3.1",
    "type": "Primary (workflow source)",
    "url": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiaprok/",
    "location": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiaprok/"
   },
   "R11": {
-   "source": "TheiaMeta documentation, PHB v4.3.x",
+   "source": "TheiaMeta documentation, PHB v4.3.1",
    "type": "Primary (workflow source)",
    "url": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiameta/",
    "location": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiameta/"
@@ -154,7 +154,7 @@ window.CATALOG = {
    "slug": "theiacov-illumina-pe",
    "name": "TheiaCoV_Illumina_PE_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiacov/wf_theiacov_illumina_pe.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/",
    "execution": [
     "Terra",
@@ -187,13 +187,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "[to be completed]",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Gene coverage, Pangolin, Nextclade",
-     "pending": 1
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-MPXV",
@@ -220,12 +217,9 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Lineage / clade assignment"
      ],
-     "limitations": "[to be completed]",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Gene coverage, Nextclade",
-     "pending": 1
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-HIV",
@@ -252,14 +246,11 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Within-host (intra-host) variant calling",
-      "Drug-resistance prediction"
+      "AMR genotype"
      ],
-     "limitations": "Requires matching primer version (v1/v2) [R8] [verify].",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, quasitools HyDRA [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit). Requires matching primer version (v1/v2) [R8]."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-WNV",
@@ -286,12 +277,9 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling"
      ],
-     "limitations": "[to be completed]",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR",
-     "pending": 1
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-FLU",
@@ -318,16 +306,14 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Subtype / serotype / other typing scheme",
       "Variant calling",
       "Within-host (intra-host) variant calling",
       "Lineage / clade assignment",
+      "AMR genotype",
       "Drug-resistance prediction"
      ],
-     "limitations": "GenoFLU genotyping for H5 [R8]. Antiviral resistance limited to the configured amino-acid substitution list [R8]. Consensus and variants come from IRMA; iVar outputs are not produced for influenza [verify].",
-     "tools": "QC, Kraken2, IRMA, ABRicate, Nextclade, VADR",
-     "pending": 1
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit). GenoFLU genotyping for H5 [R8]. Antiviral resistance limited to the configured amino-acid substitution list [R8]. Consensus and variants come from IRMA; iVar outputs are not produced for influenza."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-RSVA",
@@ -354,14 +340,11 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Within-host (intra-host) variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "[to be completed]",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Nextclade",
-     "pending": 1
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-RSVB",
@@ -388,14 +371,11 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Within-host (intra-host) variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "[to be completed]",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Nextclade",
-     "pending": 1
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-MEASLES",
@@ -422,13 +402,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "[to be completed]",
-     "tools": "[to be completed]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-MUMPS",
@@ -455,13 +432,9 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
-      "Variant calling",
-      "Lineage / clade assignment"
+      "Variant calling"
      ],
-     "limitations": "[to be completed]",
-     "tools": "[to be completed]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_PE-RUBELLA",
@@ -488,23 +461,18 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
-      "Variant calling",
-      "Lineage / clade assignment"
+      "Variant calling"
      ],
-     "limitations": "[to be completed]",
-     "tools": "[to be completed]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads (300-cycle kit)."
     }
-   ],
-   "pending": 14
+   ]
   },
   {
    "id": "THEIACOV_ILLUMINA_SE",
    "slug": "theiacov-illumina-se",
    "name": "TheiaCoV_Illumina_SE_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiacov/wf_theiacov_illumina_se.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/",
    "execution": [
     "Terra",
@@ -537,13 +505,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Gene coverage, Pangolin, Nextclade",
-     "pending": 0
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_SE-MPXV",
@@ -570,13 +535,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Gene coverage, Nextclade",
-     "pending": 0
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_SE-WNV",
@@ -603,12 +565,9 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR",
-     "pending": 0
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_SE-RSVA",
@@ -635,13 +594,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Nextclade",
-     "pending": 0
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_SE-RSVB",
@@ -668,13 +624,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "QC, Kraken2, iVar (primer trim + consensus), iVar variants, VADR, Nextclade",
-     "pending": 0
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_SE-MEASLES",
@@ -701,13 +654,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_SE-MUMPS",
@@ -734,13 +684,9 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
-      "Variant calling",
-      "Lineage / clade assignment"
+      "Variant calling"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     },
     {
      "id": "THEIACOV_ILLUMINA_SE-RUBELLA",
@@ -767,23 +713,18 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
-      "Variant calling",
-      "Lineage / clade assignment"
+      "Variant calling"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit).",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Defaults assume 1 x 35 bp reads (70-cycle kit)."
     }
-   ],
-   "pending": 3
+   ]
   },
   {
    "id": "THEIACOV_ONT",
    "slug": "theiacov-ont",
    "name": "TheiaCoV_ONT_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiacov/wf_theiacov_ont.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/",
    "execution": [
     "Terra",
@@ -816,13 +757,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8].",
-     "tools": "QC, Metabuli, ARTIC consensus, Clair3 variants, VADR, Gene coverage, Pangolin, Nextclade",
-     "pending": 0
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]."
     },
     {
      "id": "THEIACOV_ONT-MPXV",
@@ -849,13 +787,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8].",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]."
     },
     {
      "id": "THEIACOV_ONT-HIV",
@@ -882,13 +817,11 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
-      "Within-host (intra-host) variant calling"
+      "Within-host (intra-host) variant calling",
+      "AMR genotype"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]. Requires matching primer version (v1/v2) [R8] [verify].",
-     "tools": "QC, Metabuli, ARTIC consensus, Clair3 variants, quasitools HyDRA [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]. Requires matching primer version (v1/v2) [R8]."
     },
     {
      "id": "THEIACOV_ONT-FLU",
@@ -915,15 +848,12 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Subtype / serotype / other typing scheme",
       "Variant calling",
       "Within-host (intra-host) variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]. Subtypes handled: H1N1, H3N2, H5N1, B/Victoria, B/Yamagata; GenoFLU genotyping for H5N1 [R8] [verify]. Antiviral resistance limited to the configured amino-acid substitution list [R8]. Antiviral resistance, GenoFLU and H5 Nextclade results are reported only in some cases [verify].",
-     "tools": "IRMA, Nextclade, VADR, GenoFLU",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]. Subtypes handled: H1N1, H3N2, H5N1, B/Victoria, B/Yamagata; GenoFLU genotyping for H5N1 [R8]. Antiviral resistance limited to the configured amino-acid substitution list [R8]. Antiviral resistance, GenoFLU and H5 Nextclade results are reported only in some cases."
     },
     {
      "id": "THEIACOV_ONT-RSVA",
@@ -950,13 +880,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8].",
-     "tools": "QC, Metabuli, ARTIC consensus, Clair3 variants, VADR, Nextclade",
-     "pending": 0
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]."
     },
     {
      "id": "THEIACOV_ONT-RSVB",
@@ -983,13 +910,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8].",
-     "tools": "QC, Metabuli, ARTIC consensus, Clair3 variants, VADR, Nextclade",
-     "pending": 0
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]."
     },
     {
      "id": "THEIACOV_ONT-MEASLES",
@@ -1016,13 +940,10 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8].",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]."
     },
     {
      "id": "THEIACOV_ONT-MUMPS",
@@ -1049,13 +970,9 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
-      "Variant calling",
-      "Lineage / clade assignment"
+      "Variant calling"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8].",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]."
     },
     {
      "id": "THEIACOV_ONT-RUBELLA",
@@ -1082,23 +999,18 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
-      "Variant calling",
-      "Lineage / clade assignment"
+      "Variant calling"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8].",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Assemblies must be quality assessed before reporting results [R8]. Default Clair3 model is for R10.4.1 sup basecalling [R8]."
     }
-   ],
-   "pending": 8
+   ]
   },
   {
    "id": "THEIACOV_CLEARLABS",
    "slug": "theiacov-clearlabs",
    "name": "TheiaCoV_ClearLabs_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiacov/wf_theiacov_clearlabs.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/",
    "execution": [
     "Terra",
@@ -1131,23 +1043,19 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Consensus genome",
-      "Species identification",
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Known issues generating assemblies; many users run TheiaCoV_FASTA on Clear Labs assemblies instead [R8].",
-     "tools": "QC, Kraken2, Pangolin, VADR, Nextclade",
-     "pending": 0
+     "limitations": "Known issues generating assemblies; many users run TheiaCoV_FASTA on Clear Labs assemblies instead [R8]."
     }
-   ],
-   "pending": 0
+   ]
   },
   {
    "id": "THEIACOV_FASTA",
    "slug": "theiacov-fasta",
    "name": "TheiaCoV_FASTA_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiacov/wf_theiacov_fasta.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/",
    "execution": [
     "Terra",
@@ -1176,9 +1084,7 @@ window.CATALOG = {
       "Variant calling",
       "Lineage / clade assignment"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "QC, VADR, Pangolin, Nextclade",
-     "pending": 1
+     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling."
     },
     {
      "id": "THEIACOV_FASTA-MPXV",
@@ -1200,33 +1106,7 @@ window.CATALOG = {
      "outputs": [
       "Lineage / clade assignment"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "QC, Nextclade",
-     "pending": 1
-    },
-    {
-     "id": "THEIACOV_FASTA-WNV",
-     "organism": "West Nile virus",
-     "group": "Virus",
-     "general": false,
-     "sample_types": [
-      "Not applicable (downstream analysis)"
-     ],
-     "library": [
-      "Not applicable (downstream analysis)"
-     ],
-     "platforms": [
-      "Not applicable (downstream analysis)"
-     ],
-     "inputs": [
-      "Assembly / consensus FASTA"
-     ],
-     "outputs": [
-      "Lineage / clade assignment"
-     ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "QC, Nextclade",
-     "pending": 1
+     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling."
     },
     {
      "id": "THEIACOV_FASTA-FLU",
@@ -1247,14 +1127,11 @@ window.CATALOG = {
      ],
      "outputs": [
       "Subtype / serotype / other typing scheme",
-      "Variant calling",
-      "Within-host (intra-host) variant calling",
       "Lineage / clade assignment",
+      "AMR genotype",
       "Drug-resistance prediction"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify]. Subtypes handled: H1N1, H3N2, H5N1, B/Victoria, B/Yamagata; GenoFLU genotyping for H5N1 [R8] [verify]. Antiviral resistance limited to the configured amino-acid substitution list [R8].",
-     "tools": "QC, Nextclade, GenoFLU, ABRicate",
-     "pending": 2
+     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling. Subtypes handled: H1N1, H3N2, H5N1, B/Victoria, B/Yamagata; GenoFLU genotyping for H5N1 [R8]. Antiviral resistance limited to the configured amino-acid substitution list [R8]."
     },
     {
      "id": "THEIACOV_FASTA-RSVA",
@@ -1276,9 +1153,7 @@ window.CATALOG = {
      "outputs": [
       "Lineage / clade assignment"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "QC, Nextclade, VADR",
-     "pending": 1
+     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling."
     },
     {
      "id": "THEIACOV_FASTA-RSVB",
@@ -1300,9 +1175,7 @@ window.CATALOG = {
      "outputs": [
       "Lineage / clade assignment"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "QC, Nextclade, VADR",
-     "pending": 1
+     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling."
     },
     {
      "id": "THEIACOV_FASTA-MEASLES",
@@ -1324,67 +1197,16 @@ window.CATALOG = {
      "outputs": [
       "Lineage / clade assignment"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "[to be completed]",
-     "pending": 2
-    },
-    {
-     "id": "THEIACOV_FASTA-MUMPS",
-     "organism": "Mumps virus",
-     "group": "Virus",
-     "general": false,
-     "sample_types": [
-      "Not applicable (downstream analysis)"
-     ],
-     "library": [
-      "Not applicable (downstream analysis)"
-     ],
-     "platforms": [
-      "Not applicable (downstream analysis)"
-     ],
-     "inputs": [
-      "Assembly / consensus FASTA"
-     ],
-     "outputs": [
-      "Lineage / clade assignment"
-     ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "[to be completed]",
-     "pending": 2
-    },
-    {
-     "id": "THEIACOV_FASTA-RUBELLA",
-     "organism": "Rubella virus",
-     "group": "Virus",
-     "general": false,
-     "sample_types": [
-      "Not applicable (downstream analysis)"
-     ],
-     "library": [
-      "Not applicable (downstream analysis)"
-     ],
-     "platforms": [
-      "Not applicable (downstream analysis)"
-     ],
-     "inputs": [
-      "Assembly / consensus FASTA"
-     ],
-     "outputs": [
-      "Lineage / clade assignment"
-     ],
-     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling [verify].",
-     "tools": "[to be completed]",
-     "pending": 2
+     "limitations": "Starts from an existing assembly; no read-level QC, consensus generation or variant calling."
     }
-   ],
-   "pending": 13
+   ]
   },
   {
    "id": "THEIACOV_FASTA_BATCH",
    "slug": "theiacov-fasta-batch",
    "name": "TheiaCoV_FASTA_Batch_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiacov/wf_theiacov_fasta_batch.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiacov/",
    "execution": [
     "Terra",
@@ -1412,19 +1234,16 @@ window.CATALOG = {
      "outputs": [
       "Lineage / clade assignment"
      ],
-     "limitations": "Set-level: processes several hundred SARS-CoV-2 assemblies at once [R8].",
-     "tools": "[to be completed]",
-     "pending": 1
+     "limitations": "Set-level: processes several hundred SARS-CoV-2 assemblies at once [R8]."
     }
-   ],
-   "pending": 1
+   ]
   },
   {
    "id": "THEIAPROK_ILLUMINA_PE",
    "slug": "theiaprok-illumina-pe",
    "name": "TheiaProk_Illumina_PE_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiaprok/wf_theiaprok_illumina_pe.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiaprok/",
    "execution": [
     "Terra",
@@ -1453,13 +1272,12 @@ window.CATALOG = {
       "QC",
       "De novo assembly",
       "Species identification",
+      "cgMLST / wgMLST",
       "AMR genotype",
       "Virulence genes",
       "Stress response genes"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder [verify]",
-     "pending": 1
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-SALM",
@@ -1493,9 +1311,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SeqSero2, SISTR, GenoTyphi [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-ESCH",
@@ -1529,9 +1345,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-SHIG",
@@ -1565,9 +1379,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-LIST",
@@ -1601,9 +1413,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serogrouping with LisSero [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, LisSero [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serogrouping with LisSero [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-KLEB",
@@ -1637,9 +1447,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kleborate [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-ABAU",
@@ -1673,9 +1481,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kaptive, ABRicate [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-PSAE",
@@ -1709,9 +1515,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serogrouping with pasty [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, pasty [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serogrouping with pasty [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-SAUR",
@@ -1745,9 +1549,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SPATyper, staphopia-sccmec, AgrVATE [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-SPNE",
@@ -1781,9 +1583,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SeroBA, PopPUNK, PBPtyper [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-SPYO",
@@ -1817,9 +1617,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. emm typing (emmtyper, emmtypingtool) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, emmtyper, emm-typing-tool [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. emm typing (emmtyper, emmtypingtool) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-HINF",
@@ -1853,9 +1651,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Capsule typing with hicap [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, hicap [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Capsule typing with hicap [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-LEGI",
@@ -1889,9 +1685,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Sequence-based typing with Legsta [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, legsta [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Sequence-based typing with Legsta [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-MTBC",
@@ -1925,9 +1719,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. TBProfiler and tbp-parser are read-based; not available from assemblies [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, TBProfiler, tbp-parser [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. TBProfiler and tbp-parser are read-based; not available from assemblies [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-NEIS",
@@ -1961,9 +1753,7 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, meningotype, ngmaster [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_PE-VIBR",
@@ -1997,19 +1787,16 @@ window.CATALOG = {
       "Plasmid / mobile genetic element detection",
       "Drug-resistance prediction"
      ],
-     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ABRicate, SRST2 (Vibrio), VibeCheck [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 2 x 150 bp reads [R10]. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10]. Some optional features are not compatible with command-line runs [R10]."
     }
-   ],
-   "pending": 31
+   ]
   },
   {
    "id": "THEIAPROK_ILLUMINA_SE",
    "slug": "theiaprok-illumina-se",
    "name": "TheiaProk_Illumina_SE_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiaprok/wf_theiaprok_illumina_se.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiaprok/",
    "execution": [
     "Terra",
@@ -2045,11 +1832,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder [verify]",
-     "pending": 1
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-SALM",
@@ -2079,11 +1866,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SeqSero2, SISTR, GenoTyphi [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-ESCH",
@@ -2113,11 +1900,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-SHIG",
@@ -2147,11 +1934,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-LIST",
@@ -2181,11 +1968,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serogrouping with LisSero [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, LisSero [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serogrouping with LisSero [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-KLEB",
@@ -2215,11 +2002,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kleborate [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-ABAU",
@@ -2249,11 +2036,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kaptive, ABRicate [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-PSAE",
@@ -2283,11 +2070,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serogrouping with pasty [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, pasty [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serogrouping with pasty [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-SAUR",
@@ -2317,11 +2104,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SPATyper, staphopia-sccmec, AgrVATE [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-SPNE",
@@ -2351,11 +2138,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SeroBA, PopPUNK, PBPtyper [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-SPYO",
@@ -2385,11 +2172,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. emm typing (emmtyper, emmtypingtool) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, emmtyper, emm-typing-tool [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. emm typing (emmtyper, emmtypingtool) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-HINF",
@@ -2419,11 +2206,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Capsule typing with hicap [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, hicap [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Capsule typing with hicap [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-LEGI",
@@ -2453,11 +2240,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Sequence-based typing with Legsta [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, legsta [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Sequence-based typing with Legsta [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-MTBC",
@@ -2487,11 +2274,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. TBProfiler and tbp-parser are read-based; not available from assemblies [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, TBProfiler, tbp-parser [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. TBProfiler and tbp-parser are read-based; not available from assemblies [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-NEIS",
@@ -2521,11 +2308,11 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, meningotype, ngmaster [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ILLUMINA_SE-VIBR",
@@ -2555,21 +2342,20 @@ window.CATALOG = {
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ABRicate, SRST2 (Vibrio), VibeCheck [verify]",
-     "pending": 2
+     "limitations": "Defaults assume 1 x 35 bp reads; adjust trimming minimum length for other read lengths [R10]. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10]. Some optional features are not compatible with command-line runs [R10]."
     }
-   ],
-   "pending": 31
+   ]
   },
   {
    "id": "THEIAPROK_ONT",
    "slug": "theiaprok-ont",
    "name": "TheiaProk_ONT_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiaprok/wf_theiaprok_ont.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiaprok/",
    "execution": [
     "Terra",
@@ -2598,12 +2384,9 @@ window.CATALOG = {
       "QC",
       "Species identification",
       "Variant calling",
-      "Consensus genome",
       "De novo assembly"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder [verify]",
-     "pending": 1
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-SALM",
@@ -2628,11 +2411,10 @@ window.CATALOG = {
       "De novo assembly",
       "Variant calling",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SeqSero2, SISTR, GenoTyphi [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-ESCH",
@@ -2657,11 +2439,10 @@ window.CATALOG = {
       "De novo assembly",
       "Variant calling",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-SHIG",
@@ -2688,9 +2469,7 @@ window.CATALOG = {
       "Subtype / serotype / other typing scheme",
       "AMR genotype"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-LIST",
@@ -2716,11 +2495,11 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "Stress response genes",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serogrouping with LisSero [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, LisSero [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serogrouping with LisSero [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-KLEB",
@@ -2743,16 +2522,14 @@ window.CATALOG = {
       "QC",
       "Species identification",
       "De novo assembly",
-      "Consensus genome",
       "Variant calling",
       "Lineage / clade assignment",
       "AMR genotype",
       "Virulence genes",
-      "Drug-resistance prediction"
+      "Drug-resistance prediction",
+      "Stress response genes"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kleborate [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-ABAU",
@@ -2778,11 +2555,11 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "Stress response genes",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kaptive, ABRicate [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-PSAE",
@@ -2804,20 +2581,17 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "Consensus genome",
       "Variant calling",
       "MLST",
       "Lineage / clade assignment",
       "Subtype / serotype / other typing scheme",
-      "Metagenomic classification",
       "Virulence genes",
       "Drug-resistance prediction",
       "Plasmid / mobile genetic element detection",
-      "cgMLST / wgMLST"
+      "cgMLST / wgMLST",
+      "AMR genotype"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serogrouping with pasty [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, pasty [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serogrouping with pasty [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-SAUR",
@@ -2840,16 +2614,13 @@ window.CATALOG = {
       "QC",
       "Species identification",
       "De novo assembly",
-      "Consensus genome",
       "Variant calling",
       "Lineage / clade assignment",
       "AMR genotype",
       "Virulence genes",
       "Drug-resistance prediction"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SPATyper, staphopia-sccmec, AgrVATE [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-SPNE",
@@ -2876,11 +2647,10 @@ window.CATALOG = {
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
       "Subtype / serotype / other typing scheme",
-      "Lineage / clade assignment"
+      "Lineage / clade assignment",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SeroBA, PopPUNK, PBPtyper [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-SPYO",
@@ -2906,11 +2676,10 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. emm typing (emmtyper, emmtypingtool) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, emmtyper, emm-typing-tool [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. emm typing (emmtyper, emmtypingtool) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-HINF",
@@ -2936,11 +2705,11 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "Stress response genes",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Capsule typing with hicap [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, hicap [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Capsule typing with hicap [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-LEGI",
@@ -2966,11 +2735,11 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "Stress response genes",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Sequence-based typing with Legsta [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, legsta [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Sequence-based typing with Legsta [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-MTBC",
@@ -2993,15 +2762,13 @@ window.CATALOG = {
       "QC",
       "Species identification",
       "De novo assembly",
-      "Consensus genome",
       "Variant calling",
       "Subtype / serotype / other typing scheme",
       "AMR genotype",
-      "Virulence genes"
+      "Virulence genes",
+      "Stress response genes"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. TBProfiler and tbp-parser are read-based; not available from assemblies [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, TBProfiler, tbp-parser [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. TBProfiler and tbp-parser are read-based; not available from assemblies [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-NEIS",
@@ -3027,11 +2794,10 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, meningotype, ngmaster [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_ONT-VIBR",
@@ -3057,21 +2823,19 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Lineage / clade assignment"
+      "Lineage / clade assignment",
+      "QC"
      ],
-     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ABRicate, SRST2 (Vibrio), VibeCheck [verify]",
-     "pending": 2
+     "limitations": "Assemblies must be quality assessed before reporting results [R10]. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10]. Some optional features are not compatible with command-line runs [R10]."
     }
-   ],
-   "pending": 31
+   ]
   },
   {
    "id": "THEIAPROK_FASTA",
    "slug": "theiaprok-fasta",
    "name": "TheiaProk_FASTA_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiaprok/wf_theiaprok_fasta.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiaprok/",
    "execution": [
     "Terra",
@@ -3099,20 +2863,14 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "Within-host (intra-host) variant calling",
       "AMR genotype",
       "Virulence genes",
-      "Metagenomic classification"
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder [verify]",
-     "pending": 2
+     "limitations": "Starts from an existing assembly; no read-level QC. Taxon-specific characterization runs only when the species call matches a supported taxon [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-SALM",
@@ -3134,17 +2892,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SeqSero2, SISTR, GenoTyphi [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Serotyping (SeqSero2, SISTR); GenoTyphi genotyping applies to Salmonella Typhi only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-ESCH",
@@ -3166,17 +2920,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-SHIG",
@@ -3198,17 +2948,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder, StxTyper, SonneiTyping (Mykrobe), ShigaPass, VirulenceFinder [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Serotyping and Shigella/EIEC differentiation (ECTyper, SerotypeFinder, ShigaTyper, ShigEiFinder), Stx subtyping (StxTyper), Sonneityping for S. sonnei only [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-LIST",
@@ -3230,17 +2976,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Serogrouping with LisSero [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, LisSero [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Serogrouping with LisSero [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-KLEB",
@@ -3262,17 +3004,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kleborate [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Kleborate (species complex, MLST, AMR, virulence, K/O locus typing) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-ABAU",
@@ -3294,17 +3032,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, Kaptive, ABRicate [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. K/OC locus typing (Kaptive) and plasmid typing (ABRicate, 95% identity threshold) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-PSAE",
@@ -3326,17 +3060,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Serogrouping with pasty [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, pasty [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Serogrouping with pasty [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-SAUR",
@@ -3358,17 +3088,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, SPATyper, staphopia-sccmec, AgrVATE [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. spa typing (SPATyper), SCCmec typing (staphopia-sccmec), agr typing (AgrVATE) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-SPNE",
@@ -3390,17 +3116,13 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "MLST",
       "Drug-resistance prediction",
       "Subtype / serotype / other typing scheme",
-      "AMR genotype"
+      "AMR genotype",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, PopPUNK, PBPtyper [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Serotyping (SeroBA, read-based), GPSC lineage (PopPUNK; needs a local file on the command line), PBP typing (PBPtyper) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-SPYO",
@@ -3425,11 +3147,10 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. emm typing (emmtyper, emmtypingtool) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, emmtyper, emm-typing-tool [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. emm typing (emmtyper, emmtypingtool) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-HINF",
@@ -3454,11 +3175,10 @@ window.CATALOG = {
       "AMR genotype",
       "Virulence genes",
       "Plasmid / mobile genetic element detection",
-      "Subtype / serotype / other typing scheme"
+      "Subtype / serotype / other typing scheme",
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Capsule typing with hicap [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, hicap [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Capsule typing with hicap [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-LEGI",
@@ -3480,19 +3200,14 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "Subtype / serotype / other typing scheme",
       "MLST",
       "AMR genotype",
       "Virulence genes",
       "Drug-resistance prediction",
-      "Metagenomic classification"
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Sequence-based typing with Legsta [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, legsta [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Sequence-based typing with Legsta [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-NEIS",
@@ -3514,19 +3229,14 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "Subtype / serotype / other typing scheme",
       "MLST",
       "AMR genotype",
       "Virulence genes",
       "Drug-resistance prediction",
-      "Metagenomic classification"
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, meningotype, ngmaster [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. N. meningitidis serogrouping (MeningoType); N. gonorrhoeae NG-MAST typing (NGMaster) [R10]. Some optional features are not compatible with command-line runs [R10]."
     },
     {
      "id": "THEIAPROK_FASTA-VIBR",
@@ -3548,29 +3258,23 @@ window.CATALOG = {
      "outputs": [
       "QC",
       "Species identification",
-      "De novo assembly",
-      "Consensus genome",
-      "Variant calling",
       "Subtype / serotype / other typing scheme",
       "MLST",
       "AMR genotype",
       "Virulence genes",
       "Drug-resistance prediction",
-      "Metagenomic classification"
+      "Stress response genes"
      ],
-     "limitations": "Starts from an existing assembly; no read-level QC [verify]. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10] [verify]. Some optional features are not compatible with command-line runs [R10].",
-     "tools": "QC, AMRFinderPlus, GAMBIT, KmerFinder, Kraken2, TS_MLST (mlst), ResFinder / PointFinder, ABRicate, SRST2 (Vibrio), VibeCheck [verify]",
-     "pending": 3
+     "limitations": "Starts from an existing assembly; no read-level QC. Species and toxin/serogroup markers (SRST2, ABRicate); VIBecheck lineage barcodes default to V. cholerae O1 [R10]. Some optional features are not compatible with command-line runs [R10]."
     }
-   ],
-   "pending": 44
+   ]
   },
   {
    "id": "THEIAMETA_ILLUMINA_PE",
    "slug": "theiameta-illumina-pe",
    "name": "TheiaMeta_Illumina_PE_PHB",
    "developer": "Theiagen Genomics",
-   "repository": "https://github.com/theiagen/public_health_bioinformatics",
+   "repository": "https://github.com/theiagen/public_health_bioinformatics/blob/v4.3.1/workflows/theiameta/wf_theiameta_illumina_pe.wdl",
    "documentation": "https://theiagen.github.io/public_health_bioinformatics/latest/workflows/genomic_characterization/theiameta/",
    "execution": [
     "Terra",
@@ -3604,9 +3308,7 @@ window.CATALOG = {
       "Species identification",
       "Metagenomic classification"
      ],
-     "limitations": "Reference-free mode: de novo metagenomic assembly (metaSPAdes) with contigs binned into separate genomes (SemiBin2) [R11]. Defaults assume 2 x 150 bp reads [R11]. Kraken2 classification depends on the database used [R11]. Human reads are removed before analysis [R11] [verify]. No organism-specific characterization (e.g., AMR, typing) is run [verify].",
-     "tools": "QC, Kraken2, Krona [verify]",
-     "pending": 3
+     "limitations": "Reference-free mode: de novo metagenomic assembly (metaSPAdes) with contigs binned into separate genomes (SemiBin2) [R11]. Defaults assume 2 x 150 bp reads [R11]. Kraken2 classification depends on the database used [R11]. Human reads are removed before analysis [R11]. No organism-specific characterization (e.g., AMR, typing) is run."
     },
     {
      "id": "THEIAMETA_ILLUMINA_PE-REF",
@@ -3634,12 +3336,9 @@ window.CATALOG = {
       "Species identification",
       "Metagenomic classification"
      ],
-     "limitations": "Reference-guided mode: requires a user-provided reference genome; the final assembly is the metagenomic contigs that map to it, with no binning [R11]. Defaults assume 2 x 150 bp reads [R11]. Kraken2 classification depends on the database used [R11]. Human reads are removed before analysis [R11] [verify]. No organism-specific characterization (e.g., AMR, typing) is run [verify].",
-     "tools": "QC, Kraken2, Krona [verify]",
-     "pending": 3
+     "limitations": "Reference-guided mode: requires a user-provided reference genome; the final assembly is the metagenomic contigs that map to it, with no binning [R11]. Defaults assume 2 x 150 bp reads [R11]. Kraken2 classification depends on the database used [R11]. Human reads are removed before analysis [R11]. No organism-specific characterization (e.g., AMR, typing) is run."
     }
-   ],
-   "pending": 6
+   ]
   }
  ]
 };

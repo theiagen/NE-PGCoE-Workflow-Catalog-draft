@@ -1,29 +1,30 @@
 Organism / taxon (C02 value),Group,General-purpose,NCBI Taxonomy ID,NCBI name,Notes
-SARS-CoV-2,Virus,N,2697049,Severe acute respiratory syndrome coronavirus 2,Taxonomy ID [verify]
-Influenza,Virus,N,11320; 11520,Influenza A virus; Influenza B virus,Covers influenza A and B. Taxonomy IDs [verify]
-RSV-A,Virus,N,208893,Human respiratory syncytial virus A,Taxonomy ID [verify]
-RSV-B,Virus,N,208895,Human respiratory syncytial virus B,Taxonomy ID [verify]
-Monkeypox virus (mpox),Virus,N,10244,Monkeypox virus,Taxonomy ID [verify]
-HIV,Virus,N,11676,Human immunodeficiency virus 1,TheiaCoV supports HIV-1. Taxonomy ID [verify]
-West Nile virus,Virus,N,11082,West Nile virus,Taxonomy ID [verify]
-Measles virus,Virus,N,11234,Measles morbillivirus,Taxonomy ID [verify]
-Mumps virus,Virus,N,11161,Mumps virus,Taxonomy ID [verify]; NCBI may list this under Mumps orthorubulavirus with a different ID
-Rubella virus,Virus,N,11041,Rubella virus,Taxonomy ID [verify]
-Bacterial genomes,Bacteria,Y,2,Bacteria,General bacterial row: characterization not specific to one taxon
-Acinetobacter baumannii,Bacteria,N,470,Acinetobacter baumannii,Taxonomy ID [verify]
-Escherichia spp.,Bacteria,N,561,Escherichia,Genus. Taxonomy ID [verify]
-Haemophilus influenzae,Bacteria,N,727,Haemophilus influenzae,Taxonomy ID [verify]
-Klebsiella spp.,Bacteria,N,570,Klebsiella,Genus. Taxonomy ID [verify]
-Legionella pneumophila,Bacteria,N,446,Legionella pneumophila,Taxonomy ID [verify]
-Listeria monocytogenes,Bacteria,N,1639,Listeria monocytogenes,Taxonomy ID [verify]
-Mycobacterium tuberculosis,Bacteria,N,1773,Mycobacterium tuberculosis,Taxonomy ID [verify]; consider M. tuberculosis complex if the workflow reports at complex level
-Neisseria spp.,Bacteria,N,482,Neisseria,Genus. Taxonomy ID [verify]
-Pseudomonas aeruginosa,Bacteria,N,287,Pseudomonas aeruginosa,Taxonomy ID [verify]
-Salmonella spp.,Bacteria,N,590,Salmonella,Genus. Taxonomy ID [verify]
-Shigella spp.,Bacteria,N,620,Shigella,Genus. Taxonomy ID [verify]
-Staphylococcus aureus,Bacteria,N,1280,Staphylococcus aureus,Taxonomy ID [verify]
-Streptococcus pneumoniae,Bacteria,N,1313,Streptococcus pneumoniae,Taxonomy ID [verify]
-Streptococcus pyogenes,Bacteria,N,1314,Streptococcus pyogenes,Taxonomy ID [verify]
-Vibrio spp.,Bacteria,N,662,Vibrio,Genus. Taxonomy ID [verify]
-Organism-agnostic,Any,Y,Not applicable,,"Metagenomic, reference-free"
+SARS-CoV-2,Virus,N,2697049,Severe acute respiratory syndrome coronavirus 2,Taxonomy ID confirmed 2026-12-16
+Influenza,Virus,N,11320; 11520,Influenza A virus; Influenza B virus,Covers influenza A and B. Taxonomy IDs confirmed 2026-12-16
+RSV-A,Virus,N,208893,Human respiratory syncytial virus A,Taxonomy ID confirmed 2026-12-16
+RSV-B,Virus,N,208895,Human respiratory syncytial virus B,Taxonomy ID confirmed 2026-12-16
+Monkeypox virus (mpox),Virus,N,10244,Monkeypox virus,Taxonomy ID confirmed 2026-12-16
+HIV,Virus,N,11676,Human immunodeficiency virus 1,TheiaCoV supports HIV-1. Taxonomy ID confirmed 2026-12-16
+West Nile virus,Virus,N,11082,West Nile virus,Taxonomy ID confirmed 2026-12-16
+Measles virus,Virus,N,11234,Measles morbillivirus,Taxonomy ID confirmed 2026-12-16
+Mumps virus,Virus,N,2560602,Mumps orthorubulavirus,Taxonomy ID confirmed 2026-12-16 (11161 merged into 2560602)
+Rubella virus,Virus,N,11041,Rubella virus,Taxonomy ID confirmed 2026-12-16
+Viral genomes,Virus,Y,10239,Viruses,General viral row: characterization not specific to one virus; taxonomy ID confirmed against NCBI 2026-12-17
+Bacterial genomes,Bacteria,Y,2,Bacteria,General bacterial row: characterization not specific to one taxon; taxonomy ID confirmed against NCBI 2026-12-16
+Acinetobacter baumannii,Bacteria,N,470,Acinetobacter baumannii,Taxonomy ID confirmed 2026-12-16
+Escherichia spp.,Bacteria,N,561,Escherichia,Genus. Taxonomy ID confirmed 2026-12-16
+Haemophilus influenzae,Bacteria,N,727,Haemophilus influenzae,Taxonomy ID confirmed 2026-12-16
+Klebsiella spp.,Bacteria,N,570,Klebsiella,Genus. Taxonomy ID confirmed 2026-12-16
+Legionella pneumophila,Bacteria,N,446,Legionella pneumophila,Taxonomy ID confirmed 2026-12-16
+Listeria monocytogenes,Bacteria,N,1639,Listeria monocytogenes,Taxonomy ID confirmed 2026-12-16
+Mycobacterium tuberculosis,Bacteria,N,1773,Mycobacterium tuberculosis,Taxonomy ID confirmed 2026-12-16; consider M. tuberculosis complex if the workflow reports at complex level
+Neisseria spp.,Bacteria,N,482,Neisseria,Genus. Taxonomy ID confirmed 2026-12-16
+Pseudomonas aeruginosa,Bacteria,N,287,Pseudomonas aeruginosa,Taxonomy ID confirmed 2026-12-16
+Salmonella spp.,Bacteria,N,590,Salmonella,Genus. Taxonomy ID confirmed 2026-12-16
+Shigella spp.,Bacteria,N,620,Shigella,Genus. Taxonomy ID confirmed 2026-12-16
+Staphylococcus aureus,Bacteria,N,1280,Staphylococcus aureus,Taxonomy ID confirmed 2026-12-16
+Streptococcus pneumoniae,Bacteria,N,1313,Streptococcus pneumoniae,Taxonomy ID confirmed 2026-12-16
+Streptococcus pyogenes,Bacteria,N,1314,Streptococcus pyogenes,Taxonomy ID confirmed 2026-12-16
+Vibrio spp.,Bacteria,N,662,Vibrio,Genus. Taxonomy ID confirmed 2026-12-16
+Organism-agnostic,Any,Y,Not applicable,,"Not specific to one organism (metagenomic reference-free workflows, or downstream analysis such as phylogenetics, sampling, or data linkage)"
 Organism-agnostic (user-supplied reference),Any,Y,Not applicable,,"Metagenomic, reference-guided; user supplies the reference genome"

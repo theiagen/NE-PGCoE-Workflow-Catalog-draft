@@ -4,7 +4,7 @@
 Usage:
     python scripts/build_catalog.py            # validate, print readiness report, write site/catalog.js
     python scripts/build_catalog.py --check    # validate + report only (used on pull requests)
-    python scripts/build_catalog.py --strict   # also fail if any [verify] / [to be completed] remain
+    python scripts/build_catalog.py --strict   # also fail if any placeholder or empty limitation remains
 
 Inputs (data/):
     catalog.csv        One row per workflow x capability (the sheet's "Catalog" tab)
@@ -14,11 +14,12 @@ Inputs (data/):
     source.json        Workbook version shown on the site
 
 Columns are matched by their field code (W01...W07, C01...C08), so header wording can change.
+C09 Main tools is an internal reference column in the sheet; it is ignored here and never published.
 
 ERRORS (build fails): missing required columns or values, a workflow whose W-columns differ
 between rows, duplicate capability IDs, a multi-select value not in the vocabulary, a W07 value
 not in its list, an organism (C02) not on the Organisms tab.
-WARNINGS (build passes): [verify] / [to be completed] markers, empty limitations, ';' used as
+WARNINGS (build passes): leftover sheet placeholders (never published), empty limitations, ';' used as
 a separator.
 """
 import argparse
@@ -36,12 +37,13 @@ DATA = ROOT / "data"
 SITE = ROOT / "site"
 
 WORKFLOW_FIELDS = ["W01", "W02", "W03", "W04", "W05", "W06", "W07"]
-CAPABILITY_FIELDS = ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09"]
+CAPABILITY_FIELDS = ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08"]
 REQUIRED = ["W01", "W02", "W03", "W04", "W06", "W07", "C01", "C02", "C03", "C04", "C05", "C06", "C07"]
 MULTI = {"W06": "Execution environment", "C03": "Sample type", "C04": "Library strategy",
          "C05": "Sequencing platform", "C06": "Input data type", "C07": "Analysis outputs"}
 W07_DEFAULT = ["Yes", "No (some optional features incompatible)", "No"]
-VERIFY, TBC = "[verify]", "[to be completed]"
+# Bracketed working notes from the sheet: reported to the maintainer, always removed from the site
+PLACEHOLDER = re.compile(r"\s*\[(?:verify|unconfirmed|to be completed)\]", re.I)
 
 
 def read_csv(name):
@@ -49,12 +51,14 @@ def read_csv(name):
         return list(csv.reader(fh))
 
 
+def public_text(s):
+    return PLACEHOLDER.sub("", s).strip()
+
+
 def field_code(header):
     m = re.match(r"^\s*([WC]\d\d)\b", header or "")
     if m:
         return m.group(1)
-    if "tools" in (header or "").lower():
-        return "C09"  # older sheets: unnumbered "Tools (Summary)" column
     return None
 
 
@@ -97,7 +101,7 @@ def slug(s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="validate and report only")
-    ap.add_argument("--strict", action="store_true", help="fail on [verify] / [to be completed]")
+    ap.add_argument("--strict", action="store_true", help="fail on leftover placeholders or empty limitations")
     args = ap.parse_args()
 
     errors, warnings = [], []
@@ -177,15 +181,14 @@ def main():
             warnings.append(f"{where} ({cid}): organism '{organism}' has no group in organisms.csv (shown under 'Other')")
         org_info = organisms.get(organism, {"group": "Other", "general": False})
 
-        lim = get(r, "C08")
+        lim = public_text(get(r, "C08"))
         row_text = " ".join(r)
-        n_verify, n_tbc = row_text.count(VERIFY), row_text.count(TBC)
-        counts["verify"] += n_verify
-        counts["tbc"] += n_tbc
+        n_left = len(PLACEHOLDER.findall(row_text))
+        counts["placeholders"] += n_left
         if not lim:
             counts["empty_lim"] += 1
             warnings.append(f"{where} ({cid}): C08 Known limitations is empty")
-        by_workflow_flags[wid] += n_verify + n_tbc + (0 if lim else 1)
+        by_workflow_flags[wid] += n_left + (0 if lim else 1)
 
         if wid not in workflows:
             workflows[wid] = {
@@ -211,12 +214,10 @@ def main():
             "inputs": parsed["C06"],
             "outputs": parsed["C07"],
             "limitations": lim,
-            "tools": get(r, "C09"),
-            "pending": n_verify + n_tbc + (0 if lim else 1),
         })
 
-    if args.strict and (counts["verify"] or counts["tbc"] or counts["empty_lim"]):
-        errors.append(f"--strict: {counts['verify']} [verify], {counts['tbc']} [to be completed], "
+    if args.strict and (counts["placeholders"] or counts["empty_lim"]):
+        errors.append(f"--strict: {counts['placeholders']} placeholders, "
                       f"{counts['empty_lim']} empty limitations remain")
 
     report(errors, warnings, counts, len(workflows), by_workflow_flags, len(seen_cap))
@@ -227,7 +228,6 @@ def main():
 
     for w in workflows.values():
         w.pop("_w")
-        w["pending"] = by_workflow_flags[w["id"]]
     payload = {
         "generated": dt.date.today().isoformat(),
         "source": source,
@@ -247,7 +247,7 @@ def report(errors, warnings, counts, n_workflows, by_wf=None, n_caps=0):
     if n_workflows:
         lines.append(f"- {n_workflows} workflows, {n_caps} capability rows")
     if counts:
-        lines.append(f"- Still to finalize: {counts['verify']} `[verify]`, {counts['tbc']} `[to be completed]`, "
+        lines.append(f"- Leftover placeholders in the sheet: {counts['placeholders']}, "
                      f"{counts['empty_lim']} empty limitations")
         if by_wf:
             for wid, n in by_wf.most_common():

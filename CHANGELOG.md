@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.9.0 (2026-12-30)
+- Organisms, References and Controlled Vocabularies refreshed from the sheet (mumps taxonomy ID corrected to 2560602; Viral genomes added)
+- Main tools (C09) removed from the site, search and published data; it stays in the sheet as an internal reference
+
+## v0.7.0 (2026-12-29)
+- Finder sentence now starts with the data type: sequencing reads or assembled genomes. Assembled genomes removed from the sequencing platform list; the platform question is hidden when assembled genomes is selected
+- Describe your data, search, and analysis tags are now three separate panels, labeled so users know they can use one or combine them
+- Catalog entries finalized: status banner, status badges and placeholder markers removed from the site and data
+
 ## v0.5.0 (2026-11-23)
 - Site returned to the v0.1 layout (sentence filter, search, analysis chips, cards, side panel), now using the real sheet data: per-organism detail rows, three internet tiers, More filters for sample type, library strategy, input data type, developer and offline
 
@@ -15,7 +24,7 @@
 
 ## v0.2.0 (2026-11-20)
 - Data now comes from the catalog Google Sheet (v0.8 draft): `data/catalog.csv`, `vocabularies.csv`, `references.csv`
-- New `scripts/import_workbook.py` (.xlsx → CSVs); `build_catalog.py` rewritten for the sheet's W/C field codes, with a build report of remaining `[verify]` / `[to be completed]` items and a `--strict` mode
+- New `scripts/import_workbook.py` (.xlsx → CSVs); `build_catalog.py` rewritten for the sheet's W/C field codes, with a build report of remaining placeholder items and a `--strict` mode
 - Site rebuilt as a guided three-question finder with progress bar, refinements, and per-organism detail rows with linked sources
 - Removed the YAML-per-workflow data layer and sample entries from v0.1
 - Issue form aligned with sheet fields and vocabularies
